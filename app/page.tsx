@@ -1,6 +1,6 @@
 import SearchBar from "@/components/SearchBar";
 import Filters from "@/components/Filters";
-import { searchProducts, SearchFilters } from "@/lib/opensearch";
+import { searchProducts, SearchFilters, Product } from "@/lib/opensearch";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -142,7 +142,7 @@ export default async function Home({
               </div>
             ) : (
               <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
-              {products.map((product) => (
+              {products.map((product: Product) => (
                 <Link
                   key={product.productId}
                   href={`/product/${product.productId}`}
